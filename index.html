@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>test0917</title>
+    <style>
+      :root {
+        --design-w: 900;
+        --design-h: 180;
+        --design-r: 30;
+        --design-blur1: 30;
+        --design-blur2: 6;
+      }
+      .card {
+        --w: 80vw;
+        --h: calc(var(--w) * var(--design-h) / var(--design-w));
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+      }
+      .round {
+        border-radius: calc(var(--w) * var(--design-r) / var(--design-w));
+      }
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      .card::before {
+        background: linear-gradient(
+          135deg,
+          #ff27d9 0%,
+          #ff27d9 8%,
+          #000000 25%,
+          #000000 60%,
+          #4d36ff 88%,
+          #4d36ff 100%
+        );
+        filter: blur(calc(var(--w) * var(--design-blur1) / var(--design-w)));
+      }
+      .card::after {
+        background: linear-gradient(
+          135deg,
+          #ffc6f5 0%,
+          #ffc6f5 3%,
+          #000000 20%,
+          #000000 70%,
+          #beb6ff 94%,
+          #beb6ff 100%
+        );
+        filter: blur(calc(var(--w) * var(--design-blur2) / var(--design-w)));
+      }
+      .text {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border: 2px solid transparent;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #21051c, #07041b) padding-box,
+          linear-gradient(90deg, #4e3249, #3b4b7900, #383355) border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card round">
+      <div class="text round"></div>
+    </div>
+  </body>
+</html>
